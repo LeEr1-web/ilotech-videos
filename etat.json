@@ -1245,6 +1245,24 @@
     "6ac823306a5c39ccb65921b2": "6b0afe1a5b62080e00246446",
     "6ac823306a5c39ccb65921b2:story": "6b0afe1b4922b25e3fc8ee23"
    }
+  },
+  "k-faux-concours": {
+   "date": "2026-11-29T06:00:00-04:00",
+   "canaux": {
+    "6aca4de46a5c39ccb6721c49": "6b0b5d115d4376bde3e5c88d",
+    "6ac8472a6a5c39ccb65aad3d": "6b0b5d12c2c05b6cf4abbe4e",
+    "6ac823306a5c39ccb65921b2": "6b0b5d135e276ead9fde9b7e",
+    "6ac823306a5c39ccb65921b2:story": "6b0b5d146deb644351e77e4b"
+   }
+  },
+  "p-photos-fetes-plage": {
+   "date": "2026-11-29T08:00:00-04:00",
+   "canaux": {
+    "6aca4de46a5c39ccb6721c49": "6b0b5d1564285fb33743b238",
+    "6ac8472a6a5c39ccb65aad3d": "6b0b5d166deb644351e781ca",
+    "6ac823306a5c39ccb65921b2": "6b0b5d175e276ead9fde9db9",
+    "6ac823306a5c39ccb65921b2:story": "6b0b5d181a50ad4050745cb8"
+   }
   }
  }
 }
