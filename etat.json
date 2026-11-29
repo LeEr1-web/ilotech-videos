@@ -1263,6 +1263,15 @@
     "6ac823306a5c39ccb65921b2": "6b0b5d175e276ead9fde9db9",
     "6ac823306a5c39ccb65921b2:story": "6b0b5d181a50ad4050745cb8"
    }
+  },
+  "pa-double-authentification": {
+   "date": "2026-11-29T14:00:00-04:00",
+   "canaux": {
+    "6aca4de46a5c39ccb6721c49": "6b0c407bccd88670280543c0",
+    "6ac8472a6a5c39ccb65aad3d": "6b0c407c29c771e720b21a6d",
+    "6ac823306a5c39ccb65921b2": "6b0c407cfdca5b4894db453a",
+    "6ac823306a5c39ccb65921b2:story": "6b0c407d7409e3e8628894d4"
+   }
   }
  }
 }
