@@ -1272,6 +1272,24 @@
     "6ac823306a5c39ccb65921b2": "6b0c407cfdca5b4894db453a",
     "6ac823306a5c39ccb65921b2:story": "6b0c407d7409e3e8628894d4"
    }
+  },
+  "b-mise-a-jour-patience": {
+   "date": "2026-11-30T06:00:00-04:00",
+   "canaux": {
+    "6aca4de46a5c39ccb6721c49": "6b0caeb3f3fb6202567596d1",
+    "6ac8472a6a5c39ccb65aad3d": "6b0caeb5f3fb6202567597bd",
+    "6ac823306a5c39ccb65921b2": "6b0caeb7ccd88670283a5a44",
+    "6ac823306a5c39ccb65921b2:story": "6b0caeb83e3c740122f4a03d"
+   }
+  },
+  "d-compte-fuite": {
+   "date": "2026-11-30T08:00:00-04:00",
+   "canaux": {
+    "6aca4de46a5c39ccb6721c49": "6b0caebaf3fb620256759c45",
+    "6ac8472a6a5c39ccb65aad3d": "6b0caebb29c771e720e62d69",
+    "6ac823306a5c39ccb65921b2": "6b0caebdf3fb620256759e36",
+    "6ac823306a5c39ccb65921b2:story": "6b0caec43e3c740122f4b413"
+   }
   }
  }
 }
