@@ -376,3 +376,4 @@
 2026-11-28 14:21:15  ERREUR Buffer k-faux-concours : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
 2026-11-28 23:07:51  ERREUR Buffer pa-double-authentification : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
 2026-11-29 14:49:03  ERREUR Buffer b-mise-a-jour-patience : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
+2026-11-29 23:36:43  ERREUR Buffer k-faux-conseiller : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
