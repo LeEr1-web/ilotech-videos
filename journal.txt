@@ -377,3 +377,12 @@
 2026-11-28 23:07:51  ERREUR Buffer pa-double-authentification : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
 2026-11-29 14:49:03  ERREUR Buffer b-mise-a-jour-patience : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
 2026-11-29 23:36:43  ERREUR Buffer k-faux-conseiller : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
+2026-11-30 19:31:54  OK Buffer k-faux-conseiller → youtube le 01/12 06:00
+2026-11-30 19:31:55  OK Buffer k-faux-conseiller → tiktok le 01/12 06:00
+2026-11-30 19:31:55  OK Buffer k-faux-conseiller → instagram le 01/12 06:00
+2026-11-30 19:31:55  OK Buffer k-faux-conseiller → instagram story le 01/12 06:05
+2026-11-30 19:31:56  OK Buffer pa-imprimante-hors-ligne → youtube le 01/12 08:00
+2026-11-30 19:31:56  OK Buffer pa-imprimante-hors-ligne → tiktok le 01/12 08:00
+2026-11-30 19:31:57  OK Buffer pa-imprimante-hors-ligne → instagram le 01/12 08:00
+2026-11-30 19:31:57  OK Buffer pa-imprimante-hors-ligne → instagram story le 01/12 08:05
+2026-11-30 19:31:58  ERREUR Buffer b-telephone-ne-charge-pas : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
