@@ -386,3 +386,8 @@
 2026-11-30 19:31:57  OK Buffer pa-imprimante-hors-ligne → instagram le 01/12 08:00
 2026-11-30 19:31:57  OK Buffer pa-imprimante-hors-ligne → instagram story le 01/12 08:05
 2026-11-30 19:31:58  ERREUR Buffer b-telephone-ne-charge-pas : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (2). Please consider scheduling this post for another day.
+2026-12-01 07:01:56  OK Buffer b-telephone-ne-charge-pas → youtube le 01/12 10:00
+2026-12-01 07:01:57  OK Buffer b-telephone-ne-charge-pas → tiktok le 01/12 10:00
+2026-12-01 07:01:57  OK Buffer b-telephone-ne-charge-pas → instagram le 01/12 10:00
+2026-12-01 07:01:58  OK Buffer b-telephone-ne-charge-pas → instagram story le 01/12 10:05
+2026-12-01 07:01:58  ERREUR Buffer d-cyclone-materiel : youtube : You have already scheduled the maximum number of posts YouTube allows in a day (3). Please consider scheduling this post for another day.
