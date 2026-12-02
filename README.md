@@ -1,3 +1,10 @@
+# Dépôt archivé
+
+Le robot de publication IloTech a déménagé le 02/12/2026 sur le compte IloTech :
+https://github.com/ilotech97x/ilotech-videos
+
+Ce dépôt ne fait plus rien (robot retiré). Les anciennes vidéos restent ici en archive.
+
 # Vidéos IloTech
 
 Hébergement des vidéos et images publiées sur les réseaux d'IloTech (Martinique), et robot qui les programme dans Buffer.
