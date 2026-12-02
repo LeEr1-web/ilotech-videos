@@ -1317,33 +1317,6 @@
     "6ac823306a5c39ccb65921b2": "6b0ea9251aaeadf702c82fcb",
     "6ac823306a5c39ccb65921b2:story": "6b0ea9261aaeadf702c83005"
    }
-  },
-  "aa-sousou-tontine": {
-   "date": "2026-12-02T06:00:00-04:00",
-   "canaux": {
-    "6aca4de46a5c39ccb6721c49": "6b0f55374d8d8b8a73445f4e",
-    "6ac8472a6a5c39ccb65aad3d": "6b0f5537f77e1a4f4a8f5a88",
-    "6ac823306a5c39ccb65921b2": "6b0f55385cc14d2c86a672d9",
-    "6ac823306a5c39ccb65921b2:story": "6b0f5539f77e1a4f4a8f5af9"
-   }
-  },
-  "e-kaz-demo": {
-   "date": "2026-12-02T08:00:00-04:00",
-   "canaux": {
-    "6aca4de46a5c39ccb6721c49": "6b0f553a5cc14d2c86a67358",
-    "6ac8472a6a5c39ccb65aad3d": "6b0f553af77e1a4f4a8f5c6b",
-    "6ac823306a5c39ccb65921b2": "6b0f553b4d8d8b8a73446140",
-    "6ac823306a5c39ccb65921b2:story": "6b0f553cc64318af524a6856"
-   }
-  },
-  "ls-ilotech-services": {
-   "date": "2026-12-02T10:00:00-04:00",
-   "canaux": {
-    "6aca4de46a5c39ccb6721c49": "6b0f553d5cc14d2c86a676c2",
-    "6ac8472a6a5c39ccb65aad3d": "6b0f553e667b9591ecee432f",
-    "6ac823306a5c39ccb65921b2": "6b0f553e4d8d8b8a73446266",
-    "6ac823306a5c39ccb65921b2:story": "6b0f553f5cc14d2c86a67751"
-   }
   }
  }
 }
