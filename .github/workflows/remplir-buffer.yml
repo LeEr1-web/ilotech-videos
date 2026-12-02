@@ -28,6 +28,8 @@ jobs:
       - name: Programmer les prochains posts
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY_SOUSOU: ${{ secrets.BUFFER_API_KEY_SOUSOU }}   # compte Buffer de la marque Sousou
+          BUFFER_API_KEY_WOOLIB: ${{ secrets.BUFFER_API_KEY_WOOLIB }}   # vide tant que le compte Woolib n'existe pas
         run: python3 outils/planif_buffer.py
 
       - name: Prévenir ILO Central

@@ -52,23 +52,43 @@ def log(msg):
     LOG(msg)
 
 
-def key():
-    k = os.environ.get("BUFFER_API_KEY")
+VAR = "BUFFER_API_KEY"  # compte Buffer IloTech (par défaut)
+# Un compte Buffer gratuit par marque (3 réseaux chacun) : les contenus d'une marque partent sur SES réseaux.
+# Tant que la clé d'une marque manque, ses contenus attendent dans la réserve (jamais publiés chez IloTech).
+COMPTES = {"sousou": "BUFFER_API_KEY_SOUSOU", "woolib": "BUFFER_API_KEY_WOOLIB"}
+
+
+def lire_cle(nom=VAR):
+    k = os.environ.get(nom)
     if not k and os.name == "nt":
         import winreg
         try:
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as h:
-                k = winreg.QueryValueEx(h, "BUFFER_API_KEY")[0]
+                k = winreg.QueryValueEx(h, nom)[0]
         except OSError:
             pass
-    if not k:
-        raise RuntimeError("clé Buffer absente (secret BUFFER_API_KEY)")
     return k
 
 
-def gql(query, variables=None):
+def key(nom=VAR):
+    k = lire_cle(nom)
+    if not k:
+        raise RuntimeError(f"clé Buffer absente (secret {nom})")
+    return k
+
+
+def marque(it):
+    """Marque d'un contenu : champ « compte » (fiche de production), sinon un mot de l'identifiant (aa-sousou-tontine)."""
+    c = it.get("compte")
+    if c:
+        return c
+    mots = it["id"].split("-")
+    return next((m for m in COMPTES if m in mots), "ilotech")
+
+
+def gql(query, variables=None, cle=VAR):
     req = urllib.request.Request(API, json.dumps({"query": query, "variables": variables or {}}).encode(),
-                                 {"Content-Type": "application/json", "Authorization": f"Bearer {key()}"})
+                                 {"Content-Type": "application/json", "Authorization": f"Bearer {key(cle)}"})
     for attempt in range(4):  # Buffer coupe parfois la connexion : on réessaie
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -83,13 +103,27 @@ def gql(query, variables=None):
     return out["data"]
 
 
-def channels():
-    orgs = gql("query { account { organizations { id name } } }")["account"]["organizations"]
+def channels(cle=VAR):
+    """Réseaux d'un compte Buffer ; chacun garde le NOM de la variable de sa clé (« cle »), jamais la clé elle-même."""
+    orgs = gql("query { account { organizations { id name } } }", cle=cle)["account"]["organizations"]
     out = []
     for o in orgs:
         q = "query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service } }"
-        out += gql(q, {"o": o["id"]})["channels"]
+        out += [dict(c, cle=cle) for c in gql(q, {"o": o["id"]}, cle)["channels"]]
     return out
+
+
+def par_marque():
+    """{marque: réseaux}. IloTech toujours ; une autre marque seulement si sa clé est posée."""
+    out = {"ilotech": [c for c in channels() if c["service"] in CONF["services"]]}
+    for m, var in COMPTES.items():
+        if lire_cle(var):
+            out[m] = [c for c in channels(var) if c["service"] in CONF["services"]]
+    return out
+
+
+def cibles(comptes, it):
+    return [c for c in comptes.get(marque(it), []) if compatible(c, it)]
 
 
 def liens(it):
@@ -160,7 +194,7 @@ def post_one(c, it, due, urls):
     md = metadata(c["service"], it)
     if md:
         inp["metadata"] = md
-    r = gql(MUTATION, {"input": inp})["createPost"]
+    r = gql(MUTATION, {"input": inp}, c.get("cle", VAR))["createPost"]
     if "message" in r:
         raise RuntimeError(f"{c['service']} : {r['message']}")
     return r["post"]["id"]
@@ -181,30 +215,30 @@ def post_story(c, it, due, urls):
         a = [{"video": {"url": urls[0]}}]
     inp = {"channelId": c["id"], "text": text_for(c["service"], it), "schedulingType": "automatic",
            "mode": "customScheduled", "dueAt": due, "assets": a, "metadata": {c["service"]: dict({"type": "story"}, **({"shouldShareToFeed": False} if c["service"] == "instagram" else {}))}}
-    r = gql(MUTATION, {"input": inp})["createPost"]
+    r = gql(MUTATION, {"input": inp}, c.get("cle", VAR))["createPost"]
     if "message" in r:
         raise RuntimeError(f"{c['service']} story : {r['message']}")
     return r["post"]["id"]
 
 
-def supprimer(post_id):
-    gql('mutation($i: PostId!) { deletePost(input:{id:$i}) { __typename } }', {"i": post_id})
+def supprimer(post_id, cle=VAR):
+    gql('mutation($i: PostId!) { deletePost(input:{id:$i}) { __typename } }', {"i": post_id}, cle)
 
 
 def utc(when):
     return when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
-def completer(etat, chans, now, cat):
-    """Un compte ajouté après coup reçoit aussi les contenus déjà programmés à venir."""
+def completer(etat, comptes, now, cat):
+    """Un réseau ajouté après coup (sur le compte de la même marque) reçoit aussi les contenus déjà programmés à venir."""
     by_id = {it["id"]: it for it in cat}
     for cid, p in sorted(etat["posts"].items(), key=lambda kv: kv[1]["date"]):
         when = dt.datetime.fromisoformat(p["date"])
         it = by_id.get(cid)
         if when <= now + dt.timedelta(minutes=30) or not it:
             continue
-        for c in chans:
-            if c["id"] in p["canaux"] or not compatible(c, it):
+        for c in cibles(comptes, it):
+            if c["id"] in p["canaux"]:
                 continue
             try:
                 p["canaux"][c["id"]] = post_one(c, it, utc(when), liens(it))
@@ -221,17 +255,32 @@ def remplir(essai=False, limite=None):
     cat = lire("catalogue.json", {"contenus": []})["contenus"]
     etat = lire("etat.json", {"posts": {}})
     now = dt.datetime.now(MQ)
-    chans = [c for c in channels() if c["service"] in CONF["services"]]
-    if not chans:
+    comptes = par_marque()
+    chans = [c for cs in comptes.values() for c in cs]
+    cle_de = {c["id"]: c["cle"] for c in chans}
+    if not comptes["ilotech"]:
         raise RuntimeError("aucun compte Buffer compatible trouvé")
-    erreurs = [] if essai else completer(etat, chans, now, cat)
+    erreurs = [] if essai else completer(etat, comptes, now, cat)
     # en attente = programmé, pas encore passé, stories comprises (YouTube ne reçoit qu'un contenu sur trois : pas limitant)
     pending = {c["id"]: sum((c["id"] in p["canaux"]) + (c["id"] + ":story" in p["canaux"]) for p in etat["posts"].values()
                             if dt.datetime.fromisoformat(p["date"]) > now) for c in chans if c["service"] != "youtube"}
-    room = min(CONF["max_en_attente"] - n for n in pending.values()) if pending else CONF["max_en_attente"]
+    # chaque compte a sa propre file gratuite : on continue tant qu'UN compte a de la place
+    room = max(CONF["max_en_attente"] - n for n in pending.values()) if pending else CONF["max_en_attente"]
+    tours = room * max(1, len(comptes))  # plusieurs comptes = plusieurs files
     if limite is not None:
-        room = min(room, limite)
+        tours = min(tours, limite)
     rest = [it for it in cat if it["id"] not in etat["posts"]]
+    sans = sorted({marque(it) for it in rest if not cibles(comptes, it)})
+    if sans:
+        log(f"En attente d'un compte Buffer : {', '.join(sans)} (clé {', '.join(COMPTES.get(m, '?') for m in sans)} absente"
+            " ou aucun réseau compatible)")
+    rest = [it for it in rest if cibles(comptes, it)]
+
+    def place(it):
+        """Le post et sa story éventuelle tiennent-ils dans la file gratuite (10 par réseau) ?"""
+        besoin = {c["id"]: 1 + stories_pour(c, it) for c in cibles(comptes, it) if c["id"] in pending}
+        return besoin if all(pending[cid] + k <= CONF["max_en_attente"] for cid, k in besoin.items()) else None
+
     if room <= 0 or not rest:
         log(f"Buffer : file pleine ou plus rien à programmer ({len(rest)} contenus en ligne en réserve)")
         return 0, erreurs
@@ -240,16 +289,13 @@ def remplir(essai=False, limite=None):
     last = max([dt.datetime.fromisoformat(p["date"]) for p in etat["posts"].values()] + [now + dt.timedelta(hours=1)])
     gen = slots(last)
     n = 0
-    for _ in range(room):
+    for _ in range(tours):
         when = next(gen)
-        it = pick(rest, when)
+        it = pick([x for x in rest if place(x)], when)
         if not it:
             break
-        targets = [c for c in chans if compatible(c, it)]
-        # place dans la file gratuite (10 par compte) : le post + sa story éventuelle
-        besoin = {c["id"]: 1 + stories_pour(c, it) for c in targets if c["id"] in pending}
-        if any(pending[cid] + k > CONF["max_en_attente"] for cid, k in besoin.items()):
-            break
+        targets = cibles(comptes, it)
+        besoin = place(it)
         if essai:
             st = [c["service"] for c in targets if stories_pour(c, it)]
             print(f"[essai] {when:%a %d/%m %H:%M}  {it['kind']:<6} {it['id']}  → {', '.join(c['service'] for c in targets)}"
@@ -278,8 +324,8 @@ def remplir(essai=False, limite=None):
             n += 1
         except Exception as e:  # on note et on s'arrête : nouvel essai au prochain passage, sans trou dans le calendrier
             log(f"ERREUR Buffer {it['id']} : {e}")
-            for pid in done.values():  # pas de publication à moitié faite (sinon doublon au prochain passage)
-                supprimer(pid)
+            for k, pid in done.items():  # pas de publication à moitié faite (sinon doublon au prochain passage)
+                supprimer(pid, cle_de.get(k.split(":")[0], VAR))
             erreurs.append(str(e))
             break
     return n, erreurs
